@@ -209,6 +209,114 @@ select option {
   }
 }
 
+.reel-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.72em;
+  margin-left: 0.12em;
+  background: currentColor;
+  vertical-align: baseline;
+  animation: reel-blink 1s steps(1) infinite;
+}
+
+@keyframes reel-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.reel-col {
+  display: flex;
+  height: max-content;
+  align-self: start;
+  flex-direction: column;
+  gap: 12px;
+  will-change: transform;
+}
+
+.reel-col--a {
+  animation: reel-drift 60s linear infinite;
+}
+
+.reel-col--b {
+  margin-top: -40%;
+  animation: reel-drift 70s linear infinite reverse;
+}
+
+.reel-col--c {
+  margin-top: -15%;
+  animation: reel-drift 55s linear infinite;
+}
+
+@keyframes reel-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+/* Hero stays pinned while the photo columns widen on scroll. */
+.hero-zoom {
+  height: 200vh;
+}
+
+.hero-zoom-grid {
+  position: absolute;
+  top: -6vh;
+  bottom: -6vh;
+  left: 0;
+  width: 100%;
+  padding-inline: 8px;
+  opacity: 0.55;
+  will-change: width, right, opacity;
+}
+
+.hero-zoom-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.55) 50%, #000 92%);
+}
+
+@media (min-width: 640px) {
+  .hero-zoom {
+    height: 230vh;
+  }
+
+  .hero-zoom-grid {
+    left: auto;
+    width: 54%;
+    right: 1rem;
+    padding-inline: 0;
+    opacity: 1;
+  }
+
+  .hero-zoom-shade {
+    background:
+      linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.15) 100%),
+      linear-gradient(to bottom, #000 0%, transparent 18%, transparent 85%, rgba(0, 0, 0, 0.7) 100%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-zoom-grid {
+    width: 46%;
+    right: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .hero-zoom {
+    height: 100svh;
+  }
+
+  .hero-zoom-grid {
+    opacity: 1;
+  }
+}
+
 .marquee-track {
   animation: marquee 42s linear infinite;
 }
@@ -446,6 +554,8 @@ select option {
 
   .motion-reveal,
   .hero-line-inner,
+  .reel-col,
+  .reel-caret,
   .rule-draw,
   .marquee-track,
   .intro-curtain,

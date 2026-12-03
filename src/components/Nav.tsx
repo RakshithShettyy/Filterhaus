@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
@@ -13,6 +14,8 @@ const focusable =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export function Nav() {
+  const pathname = usePathname();
+  const home = pathname === "/";
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -29,7 +32,12 @@ export function Nav() {
 
     const onScroll = () => {
       const y = window.scrollY;
-      const nextSolid = y > 12;
+      const hero = document.querySelector("[data-hero]");
+      const nextSolid = home
+        ? hero
+          ? hero.getBoundingClientRect().bottom < window.innerHeight * 0.72
+          : y > window.innerHeight * 1.85
+        : y > 12;
       if (open) {
         if (hiddenNow) {
           hiddenNow = false;
@@ -56,7 +64,7 @@ export function Nav() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [open]);
+  }, [open, home]);
 
   useEffect(() => {
     const ids = site.nav.links.map((link) => link.href.slice(1));
@@ -133,15 +141,23 @@ export function Nav() {
         )}
       >
         <div className="mx-auto flex h-16 max-w-[88rem] items-center justify-between gap-4 px-5 sm:h-20 sm:px-8 lg:px-12">
-          <a href="#main" className="shrink-0" data-cursor="interactive" aria-label={site.name}>
+          <a href="#main" className="flex shrink-0 items-center" data-cursor="interactive">
             <Image
               src={site.logo.src}
-              alt={site.logo.alt}
+              alt=""
               width={site.logo.width}
               height={site.logo.height}
               priority
               className="h-14 w-14 sm:h-16 sm:w-16"
             />
+            <span
+              className={cn(
+                "-ml-1 text-[0.72rem] font-medium uppercase tracking-[0.18em] sm:-ml-1.5 sm:text-[0.8rem]",
+                home && !solid ? "text-white" : "text-brown",
+              )}
+            >
+              {site.name}
+            </span>
           </a>
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label={site.ui.menuLabel}>
@@ -151,7 +167,10 @@ export function Nav() {
                 href={link.href}
                 data-cursor="interactive"
                 aria-current={current === link.href.slice(1) ? "true" : undefined}
-                className="text-link text-[0.72rem] font-medium uppercase tracking-[0.16em] text-brown"
+                className={cn(
+                  "text-link text-[0.72rem] font-medium uppercase tracking-[0.16em]",
+                  home && !solid ? "text-white" : "text-brown",
+                )}
                 onClick={(event) => {
                   event.preventDefault();
                   onNavigate(link.href);
@@ -170,7 +189,10 @@ export function Nav() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="interactive"
-                  className="btn btn-primary press"
+                  className={cn(
+                    "btn press rounded-full",
+                    home && !solid ? "bg-[#c5d0b8] text-black hover:bg-white" : "btn-primary",
+                  )}
                   aria-label={`${site.nav.cta} (${site.ui.opensInNewTab})`}
                 >
                   {site.nav.cta}
@@ -180,7 +202,10 @@ export function Nav() {
             <button
               ref={menuButton}
               type="button"
-              className="press inline-flex h-11 w-11 items-center justify-center text-brown lg:hidden"
+              className={cn(
+                "press inline-flex h-11 w-11 items-center justify-center lg:hidden",
+                home && !solid ? "text-white" : "text-brown",
+              )}
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((value) => !value)}

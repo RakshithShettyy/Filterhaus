@@ -21,7 +21,7 @@ export default async function Home() {
   return (
     <>
       <main id="main">
-        <Hero poster={media.hero.src} alt={media.hero.alt} />
+        <Hero frames={[media.hero, ...media.services, ...media.work]} />
         <Showreel src={media.showreel.src} />
         <Marquee />
         <Audiences />

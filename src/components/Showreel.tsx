@@ -54,9 +54,7 @@ export function Showreel({ src }: { src: string }) {
             >
               {copy.title}
             </h2>
-            <p className="max-w-md text-base leading-relaxed text-ink lg:col-span-5 lg:pb-1">
-              {copy.body}
-            </p>
+            <p className="max-w-md text-base leading-relaxed text-ink lg:col-span-5 lg:pb-1">{copy.body}</p>
           </div>
         </div>
 
@@ -81,11 +79,7 @@ export function Showreel({ src }: { src: string }) {
             )}
             <span className="pointer-events-none absolute inset-3 border border-gold/80 sm:inset-4" aria-hidden="true" />
             {available ? (
-              <button
-                type="button"
-                onClick={toggle}
-                className="btn btn-light press absolute bottom-6 left-6 sm:bottom-8 sm:left-8"
-              >
+              <button type="button" onClick={toggle} className="btn btn-light press absolute bottom-6 left-6 sm:bottom-8 sm:left-8">
                 {playing ? copy.pause : copy.play}
               </button>
             ) : null}
