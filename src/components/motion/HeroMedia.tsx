@@ -40,7 +40,8 @@ export function HeroMedia({ poster, alt }: { poster: string; alt: string }) {
           alt={alt}
           fill
           priority
-          sizes="(min-width: 1024px) 30rem, 80vw"
+          quality={90}
+          sizes="(min-width: 1024px) 50vw, 100vw"
           className="object-contain"
         />
         {video ? (

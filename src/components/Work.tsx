@@ -156,6 +156,7 @@ export function Work({ images }: { images: GalleryImage[] }) {
                         src={image.src}
                         alt={image.alt}
                         fill
+                        quality={90}
                         sizes="(min-width: 1024px) 42vw, 80vw"
                         className="object-cover"
                       />

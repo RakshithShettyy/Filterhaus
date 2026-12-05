@@ -131,6 +131,21 @@ export function Hero({ frames }: { frames: Frame[] }) {
               </a>
             </Magnetic>
             </div>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+              {site.portfolio.links.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="interactive"
+                  aria-label={`${item.title} (${site.ui.opensInNewTab})`}
+                  className="text-link text-[0.72rem] font-medium uppercase tracking-[0.16em] text-white/85"
+                >
+                  {item.title}
+                </a>
+              ))}
+            </div>
             </div>
           </div>
         </div>

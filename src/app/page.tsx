@@ -6,10 +6,10 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/motion/Marquee";
-import { Packages } from "@/components/Packages";
+import { Portfolio } from "@/components/Portfolio";
 import { Process } from "@/components/Process";
 import { Services } from "@/components/Services";
-import { Showreel } from "@/components/Showreel";
+// import { Showreel } from "@/components/Showreel";
 import { readHomepage } from "@/lib/homepage";
 
 export const instant = false;
@@ -21,15 +21,21 @@ export default async function Home() {
   return (
     <>
       <main id="main">
-        <Hero frames={[media.hero, ...media.services, ...media.work]} />
-        <Showreel src={media.showreel.src} />
+        <Hero
+          frames={[
+            media.hero,
+            ...media.services,
+            ...media.work.filter((frame) => frame.src.startsWith("/uploads/")),
+          ]}
+        />
+        <Portfolio />
+        {/* <Showreel src={media.showreel.src} /> */}
         <Marquee />
         <Audiences />
         <Services photos={media.services} />
         <Marquee />
-        <Packages />
         <Process />
-        <About founder={media.founder} />
+        <About />
         <Contact />
       </main>
       <Footer />

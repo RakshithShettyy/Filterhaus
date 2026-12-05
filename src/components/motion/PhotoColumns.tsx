@@ -104,8 +104,9 @@ export function PhotoColumns({ frames }: { frames: Frame[] }) {
                 src={frame.src}
                 alt=""
                 fill
-                priority={columnIndex === 0 && index === 0}
-                sizes="(min-width: 1024px) 16vw, 30vw"
+                priority={index === 0}
+                quality={90}
+                sizes="40vw"
                 className="object-cover"
               />
             </div>

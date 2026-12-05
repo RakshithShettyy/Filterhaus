@@ -29,7 +29,7 @@ export function Services({ photos }: { photos: { id: string; src: string; alt: s
             return (
               <li key={item.id} className="flex h-full flex-col border border-line bg-logo/50">
                 <div className="relative aspect-[4/3] w-full">
-                  <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 28vw, 100vw" className="object-cover" />
+                  <Image src={photo.src} alt={photo.alt} fill quality={90} sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
                 </div>
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <h3 className="flex min-w-0 items-center gap-3 font-display text-[clamp(1.8rem,3vw,2.4rem)] font-medium leading-none tracking-[-0.03em] text-ink">

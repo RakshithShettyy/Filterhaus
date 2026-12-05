@@ -6,7 +6,7 @@ import { readImageSize } from "@/lib/imageSize";
 import { site } from "@/data/site";
 
 const slots = new Set(["hero", "founder", "photography", "reels", "films", "work"]);
-const maxBytes = 30 * 1024 * 1024;
+const maxBytes = 80 * 1024 * 1024;
 const videoMaxBytes = 80 * 1024 * 1024;
 
 function fileKind(file: File) {
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
 
   const form = await request.formData();
   const slot = String(form.get("slot") ?? "");
-  const alt = cleanAlt(form.get("alt"));
+  const providedAlt = cleanAlt(form.get("alt"));
   const id = String(form.get("id") ?? "");
   const file = form.get("file");
 
@@ -63,8 +63,9 @@ export async function POST(request: Request) {
     return saveShowreel(file);
   }
 
-  if (!slots.has(slot) || alt.length < 3) {
-    return NextResponse.json({ ok: false, error: site.admin.altError }, { status: 400 });
+  const alt = providedAlt.length >= 3 ? providedAlt : "FilterHaus photograph";
+  if (!slots.has(slot)) {
+    return NextResponse.json({ ok: false, error: site.admin.failed }, { status: 400 });
   }
   if (!(file instanceof File)) {
     return NextResponse.json({ ok: false, error: site.admin.fileError }, { status: 400 });

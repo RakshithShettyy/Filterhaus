@@ -12,6 +12,8 @@ export const site = {
   contact: {
     phoneDisplay: "+91 95356 75192",
     phoneTel: "+919535675192",
+    whatsappDisplay: "+91 87628 53835",
+    whatsappTel: "918762853835",
     whatsappMessage: "Hi FilterHaus, I'd like a quote for a shoot.",
     email: "team.filterhaus@gmail.com",
     emailSubject: "Quote enquiry — FilterHaus",
@@ -61,7 +63,7 @@ export const site = {
     cta: "WhatsApp us",
     links: [
       { href: "#services", label: "Services" },
-      { href: "#packages", label: "Packages" },
+      { href: "#portfolio", label: "Portfolio" },
       { href: "#process", label: "Process" },
       { href: "#contact", label: "Contact" },
     ],
@@ -73,12 +75,36 @@ export const site = {
     sub: "Creative direction, shooting and post production for brands in Bengaluru and Chikkamagaluru.",
     primaryCta: "Book a shoot",
     secondaryCta: "See the work",
-    secondaryHref: "#services",
+    secondaryHref: "#portfolio",
     mediaAlt: "TODO: Hero film still — describe the frame",
     mediaWidth: 1600,
     mediaHeight: 2000,
     poster: "/hero.jpg",
     video: "/hero.mp4",
+  },
+  portfolio: {
+    id: "portfolio",
+    eyebrow: "Portfolio",
+    title: "Look through the photographs and the films.",
+    body: "The homepage shows a few frames. The full sets live in the portfolios.",
+    links: [
+      {
+        id: "photos",
+        kicker: "Photography",
+        title: "Photo portfolio",
+        note: "Stills from the shoots, collected on Pixieset.",
+        cta: "Open photos",
+        href: "https://filterhaus.pixieset.com/",
+      },
+      {
+        id: "videos",
+        kicker: "Film",
+        title: "Video portfolio",
+        note: "Reels and films, collected on Pixsilos.",
+        cta: "Open videos",
+        href: "https://filterhaus.pixsilos.com/gallery/video-portfolio",
+      },
+    ],
   },
   showreel: {
     id: "showreel",
@@ -389,7 +415,7 @@ export const site = {
   },
   process: {
     id: "process",
-    index: "04",
+    index: "03",
     eyebrow: "Process",
     title: "From the first message to the files.",
     intro: "Five steps. The date is held only after the advance is in.",
@@ -423,10 +449,27 @@ export const site = {
   },
   about: {
     id: "about",
-    index: "05",
+    index: "04",
     eyebrow: "About",
-    title: "A studio, in Bengaluru and Chikkamagaluru.",
-    body: "FilterHaus is a creative production house in Bengaluru and Chikkamagaluru, helping cafés, hospitality businesses and D2C brands present themselves through thoughtful photography, short-form video and visual storytelling.",
+    title: "Pictures and films, made for the way a brand is seen.",
+    paragraphs: [
+      "FilterHaus is a creative production house in Bengaluru and Chikkamagaluru. We photograph cafés, stays and products, and we cut the short films that sit beside those pictures.",
+      "Each job starts from what you need to publish. We plan the day around that, shoot it, and edit until the files are ready for your site, your listing and your feed.",
+    ],
+    points: [
+      {
+        title: "Where",
+        body: "Bengaluru and Chikkamagaluru. Travel beyond those two is quoted on its own.",
+      },
+      {
+        title: "Who",
+        body: "Cafés, hospitality and D2C brands that need a finished look, not a loose folder of files.",
+      },
+      {
+        title: "What",
+        body: "Photography, short-form reels and brand films, from the brief through delivery.",
+      },
+    ],
     founder: {
       name: "TODO — founder name",
       role: "Founder",
@@ -439,7 +482,7 @@ export const site = {
   },
   contactForm: {
     id: "contact",
-    index: "06",
+    index: "05",
     eyebrow: "Contact",
     title: "Tell us about the shoot.",
     intro:
@@ -505,7 +548,7 @@ export const site = {
     badPassword: "That password is not right.",
     backHome: "Back to the site",
     title: "Photos",
-    intro: "Replace a frame here and it shows on the homepage. Nothing else on the page changes.",
+    intro: "Upload a full-size JPG and it replaces that frame on the homepage. A photo at least 2400 pixels on the long side stays sharp.",
     signOut: "Sign out",
     hero: "Hero",
     heroNote: "The large frame beside the headline.",
@@ -523,7 +566,9 @@ export const site = {
     altLabel: "Description",
     altError: "Describe the photo in a short sentence.",
     fileLabel: "Photo",
-    fileError: "Choose a JPG, PNG or WebP under 30 MB.",
+    fileError: "Choose a JPG, PNG or WebP under 80 MB.",
+    softPhoto: "This photo is too small to stay sharp on a large screen. Upload a JPG at least 2400 pixels on the long side.",
+    placeholderPhoto: "This frame is still a stand-in. Upload the photograph that should be here.",
     heicError: "That file is a HEIC photo. Export it as a JPG, then upload the JPG.",
     replace: "Replace photo",
     add: "Add a photo",
@@ -551,7 +596,7 @@ export function waLink(extraText?: string) {
   const message = extraText
     ? `${site.contact.whatsappMessage}\n\n${extraText}`
     : site.contact.whatsappMessage;
-  const number = site.contact.phoneTel.replace(/\D/g, "");
+  const number = site.contact.whatsappTel.replace(/\D/g, "");
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 

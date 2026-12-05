@@ -28,10 +28,6 @@ export function AdminStudio({ initial }: { initial: HomepageMedia }) {
   };
 
   const upload = async (slot: string, alt: string, file: File | null, id?: string): Promise<SaveResult> => {
-    if (alt.trim().length < 3) {
-      setNotice(copy.altError);
-      return { ok: false, error: copy.altError };
-    }
     if (!file) {
       setNotice(copy.fileError);
       return { ok: false, error: copy.fileError };
@@ -41,7 +37,7 @@ export function AdminStudio({ initial }: { initial: HomepageMedia }) {
     try {
       const form = new FormData();
       form.set("slot", slot);
-      form.set("alt", alt.trim());
+      form.set("alt", alt.trim().length >= 3 ? alt.trim() : "FilterHaus photograph");
       if (id) form.set("id", id);
       form.set("file", file);
       const response = await fetch("/api/admin/media", { method: "POST", body: form });
@@ -225,6 +221,8 @@ function FrameForm({
   const [alt, setAlt] = useState(frame.alt);
   const [note, setNote] = useState("");
   const [failed, setFailed] = useState(false);
+  const standIn = frame.src.startsWith("/work/");
+  const soft = Math.max(frame.width, frame.height) < 2400;
 
   return (
     <form
@@ -244,9 +242,11 @@ function FrameForm({
       }}
     >
       <div className="relative h-28 w-full overflow-hidden bg-brown sm:w-28">
-        <Image src={frame.src} alt="" fill sizes="112px" className="object-cover" />
+        <Image src={frame.src} alt="" fill sizes="112px" quality={90} className="object-cover" />
       </div>
       <div>
+        {standIn ? <p className="mb-3 text-sm text-brown">{copy.placeholderPhoto}</p> : null}
+        {soft && !standIn ? <p className="mb-3 text-sm text-brown">{copy.softPhoto}</p> : null}
         <label htmlFor={`${frame.id}-alt`} className="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-gold-dark">
           {copy.altLabel}
         </label>

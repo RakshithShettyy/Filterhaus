@@ -110,6 +110,7 @@ export function Lightbox({ images, index, onClose, onIndex }: LightboxProps) {
             src={image.src}
             alt={image.alt}
             fill
+            quality={90}
             sizes="100vw"
             className="object-contain"
           />
